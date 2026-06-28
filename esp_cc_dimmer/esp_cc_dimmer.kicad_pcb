@@ -3381,13 +3381,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../library/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_MountingHoles.step"
 			(offset
-				(xyz 7.5 -2.3 -12)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 90)
+				(xyz 0 0 0)
 			)
 		)
 	)
