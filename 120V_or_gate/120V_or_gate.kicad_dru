@@ -1,0 +1,28 @@
+(version 1)
+
+# Clearance mirrors creepage where no slot separates the nets.
+# Last matching rule wins, so the opto exception goes last.
+
+(rule "mains_to_mains"
+	(constraint clearance (min 2.0mm))
+	(constraint creepage (min 2.0mm))
+	(condition "A.NetClass == 'HV' && B.NetClass == 'HV'"))
+
+# 3.0mm is reinforced air gap, 150V, OVC II. Re-mirroring voids the slots.
+(rule "mains_to_selv"
+	(constraint clearance (min 3.0mm))
+	(constraint creepage (min 4.0mm))
+	(condition "A.NetClass == 'HV' && B.NetClass == 'Default'"))
+
+(rule "mains_to_board_edge"
+	(constraint edge_clearance (min 3.0mm))
+	(condition "A.NetClass == 'HV'"))
+
+(rule "isolation_slot_edge"
+	(constraint edge_clearance (min 0.4mm))
+	(condition "A.insideArea('isolation_slots')"))
+
+(rule "opto_led_pair"
+	(constraint clearance (min 0.5mm))
+	(constraint creepage (min 0.5mm))
+	(condition "(A.NetName == '/LINE_SIG_1' && B.NetName == '/NEUT_1') || (A.NetName == '/LINE_SIG_2' && B.NetName == '/NEUT_2')"))
